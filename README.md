@@ -235,20 +235,56 @@ npm run dev
 
 ## Screenshots
 
+### Admin Manage Books
+
+Admin product listing with book records, category assignment, pricing, and management actions.
+
 ![Admin Manage books](<screenshot/Admin Manage books.png>)
+
+### Admin Manage Categories
+
+Admin category listing for creating and editing storefront category data.
 
 ![Admin Manage category](<screenshot/Admin Manage category.png>)
 
+### Admin Add Discount Rule
+
+Discount rule modal for selecting rule type, linked categories or customer groups, discount percentage, and enabled status.
+
 ![Admin adding new discount](<screenshot/Admin adding new discount.png>)
+
+### Admin Manage Discounts
+
+Admin discount rule table showing configured rules and management actions.
 
 ![Admin manage discounts](<screenshot/Admin manage discounts.png>)
 
+### Storefront Category Discount
+
+Frontend product listing showing category-based discounts applied to matching books.
+
 ![FE category discount applied](<screenshot/FE category discount applied.png>)
+
+### Storefront Customer Group Discount
+
+Frontend product listing showing customer group discounts applied across books for the logged-in customer.
 
 ![FE customer group with discount on ALl books](<screenshot/FE customer group with discount on ALl books.png>)
 
+### Combined Discounts
+
+Frontend product listing showing category and customer group discounts combined in the final price.
+
 ![FE customer with discount plus category discount](<screenshot/FE customer with discount plus category discount.png>)
 
+### Guest Storefront
+
+Frontend view for a visitor who is not logged in, using guest pricing.
+
 ![FE not logged in](<screenshot/FE not logged in.png>)
+
+### Customer Registration
+
+Registration screen where a new customer can choose a customer group.
 
 ![Register new customer](<screenshot/Register new customer.png>)
