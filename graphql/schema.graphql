@@ -1,0 +1,24 @@
+type Query {
+    categories: [Category!]! @validator
+        @field(resolver: "App\\GraphQL\\Queries\\Categories")
+
+    products(categoryIds: [Int!]): [Product!]! @validator
+        @paginate(resolver: "App\\GraphQL\\Queries\\Products", defaultCount: 9, maxCount: 9)
+}
+
+type Category {
+    category_id: Int!
+    title: String!
+    description: String
+}
+
+type Product {
+    product_id: Int!
+    title: String!
+    description: String
+    category_id: Int
+    price: Float
+    final_price: Float
+    price_formatted: String!
+    category: Category
+}
