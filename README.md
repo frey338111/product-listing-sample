@@ -161,18 +161,24 @@ app/Services/DiscountPriceService.php
 
 For each product, the service uses the product's own `category_id` and the logged-in user's `customer_group_id`. Guest customers use customer group ID `0`.
 
-Discount rate is calculated from:/a
+Discount rate is calculated from:
 
 - enabled category rules linked to the product category
 - enabled customer group rules linked to the customer group
 
-The combined discount rate is cached with this key format:
+The combined discount rate is cached forever by `DiscountRateCacheService`.
+Cache keys are generated from sorted key parts and hashed:
 
 ```text
-{category_id}_{customer_group_id}_discount_rate
+md5(serialize([
+    'category_id' => {category_id},
+    'customergroup_id' => {customer_group_id},
+]) . 'discount_rate_cache_keys')
 ```
 
-Admin discount rule create, update, and delete operations clear tracked discount-rate cache keys.
+Each generated cache key is stored in the `discount_rate_cache_keys` index.
+Admin discount rule create, update, and delete operations clear every tracked
+discount-rate cache key and then clear the index.
 
 ## Project Structure
 
