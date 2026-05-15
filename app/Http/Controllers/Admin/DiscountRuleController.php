@@ -7,7 +7,7 @@ use App\Models\HmhCategory;
 use App\Models\HmhCustomerGroup;
 use App\Models\HmhDiscountRule;
 use App\Models\HmhDiscountRuleLink;
-use App\Services\DiscountPriceService;
+use App\Services\DiscountRateCacheService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,9 +16,7 @@ use Illuminate\View\View;
 
 class DiscountRuleController extends Controller
 {
-    public function __construct(private readonly DiscountPriceService $discountPriceService)
-    {
-    }
+    public function __construct(private readonly DiscountRateCacheService $discountRateCacheService) {}
 
     public function index(): View
     {
@@ -46,7 +44,7 @@ class DiscountRuleController extends Controller
 
             return $discountRule->load('links');
         });
-        $this->discountPriceService->clearDiscountRateCache();
+        $this->discountRateCacheService->clear();
 
         return response()->json([
             'discountRule' => $this->discountRuleData($discountRule),
@@ -62,7 +60,7 @@ class DiscountRuleController extends Controller
             $discountRule->update($this->ruleAttributes($data));
             $this->syncLinks($discountRule, $data['links']);
         });
-        $this->discountPriceService->clearDiscountRateCache();
+        $this->discountRateCacheService->clear();
 
         return response()->json([
             'discountRule' => $this->discountRuleData($discountRule->load('links')),
@@ -73,7 +71,7 @@ class DiscountRuleController extends Controller
     public function destroy(HmhDiscountRule $discountRule): JsonResponse
     {
         $discountRule->delete();
-        $this->discountPriceService->clearDiscountRateCache();
+        $this->discountRateCacheService->clear();
 
         return response()->json([
             'message' => 'Discount rule deleted.',
