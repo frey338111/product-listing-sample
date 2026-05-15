@@ -11,7 +11,10 @@ class DiscountRateCacheService
 
     public function remember(int $categoryId, int $customerGroupId, Closure $callback): int
     {
-        $cacheKey = $this->cacheKey($categoryId, $customerGroupId);
+        $cacheKey = $this->cacheKey([
+            'category_id' => $categoryId,
+            'customergroup_id' => $customerGroupId,
+        ]);
         $this->trackCacheKey($cacheKey);
 
         return (int) Cache::rememberForever($cacheKey, $callback);
@@ -40,8 +43,13 @@ class DiscountRateCacheService
         Cache::forever(self::CACHE_INDEX_KEY, $cacheKeys);
     }
 
-    private function cacheKey(int $categoryId, int $customerGroupId): string
+    /**
+     * @param  array<string, mixed>  $keyParts
+     */
+    private function cacheKey(array $keyParts): string
     {
-        return "{$categoryId}_{$customerGroupId}_discount_rate";
+        ksort($keyParts);
+
+        return md5(serialize($keyParts).self::CACHE_INDEX_KEY);
     }
 }

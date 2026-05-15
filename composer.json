@@ -7,6 +7,12 @@
         "laravel",
         "framework"
     ],
+    "authors": [
+        {
+            "name": "Fei Chen",
+            "email": "feic.hmh@gmail.com"
+        }
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
